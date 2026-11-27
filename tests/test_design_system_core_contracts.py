@@ -1790,6 +1790,37 @@ class CoreUIBrowserContractTests(unittest.TestCase):
                         self.assertGreaterEqual(metrics["trailingGap"], 8)
                         self.assertEqual(metrics["hintInset"], 48)
 
+    def test_phone_field_hint_and_error_align_with_text_field(self):
+        # PhoneField sits directly in .rf-text-field-group, without .rf-text-field__control.
+        page = self.open_catalog()
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.locator("main").evaluate("""root => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet'; link.href = 'phone-field.css'; document.head.append(link);
+          root.innerHTML = `
+            <div class="rf-text-field-group" id="text-group" style="width:320px">
+              <div class="rf-text-field__control"><input id="name" class="rf-text-field" placeholder=" ">
+                <label class="rf-text-field__label" for="name">Name</label></div>
+              <span class="rf-text-field__error">Required</span>
+            </div>
+            <div class="rf-text-field-group" id="phone-group" style="width:320px">
+              <div class="rf-phone-field rf-text-field">
+                <div class="rf-phone-field__country rf-dropdown rf-dropdown--anchored">
+                  <button type="button" class="rf-dropdown__trigger rf-phone-field__country-trigger">+995</button></div>
+                <div class="rf-phone-field__number rf-text-field__control"><input id="phone" class="rf-text-field" placeholder=" "></div>
+              </div>
+              <span class="rf-text-field__error">Required</span><span class="rf-text-field__hint" hidden>Hint</span>
+            </div>`;
+          return new Promise(resolve => link.onload = resolve);
+        }""")
+        metrics = page.evaluate("""() => ['text-group', 'phone-group'].map(id => {
+          const group = document.getElementById(id), error = group.querySelector('.rf-text-field__error');
+          return [error.getBoundingClientRect().left - group.getBoundingClientRect().left,
+                  parseFloat(getComputedStyle(error).marginInlineEnd)];
+        })""")
+        self.assertEqual(metrics[0], metrics[1])
+        self.assertGreater(metrics[1][0], 0)
+
     def test_text_field_label_fades_but_descriptions_and_errors_wrap(self):
         page = self.open_catalog()
         page.locator("main").evaluate("""root => {
