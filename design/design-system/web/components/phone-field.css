@@ -13,3 +13,5 @@
 .rf-phone-field .rf-phone-field__number>.rf-text-field{border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;padding-inline-start:0;padding-block:0;min-width:0;min-height:calc(var(--rf-text-field-size-md-height) - 2 * var(--rf-border-width-thin))}
 .rf-phone-field .rf-phone-field__number>.rf-text-field:focus{border:0;box-shadow:none;outline:none}
 .rf-phone-field .rf-phone-field__number>.rf-text-field::placeholder{opacity:1}
+/* PhoneField sits directly in the group (no .rf-text-field__control), so align its hint/error with Text Field. */
+.rf-text-field-group:has(>.rf-phone-field)>.rf-text-field__hint,.rf-text-field-group:has(>.rf-phone-field)>.rf-text-field__error{margin-inline:var(--rf-text-field-size-md-padding-inline)}
