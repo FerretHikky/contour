@@ -1,5 +1,5 @@
-# Contour 1.1.1
+# Contour 1.1.2
 
-PhoneField uses the primary surface for the country selector. Invalid required or incomplete numbers display the standard TextField error below the control instead of browser validation popups. Error text is associated through aria-describedby and cleared on editing or changing country. Existing input constraints remain active.
+PhoneField hint and error text now use the same inline inset as TextField (`--rf-text-field-size-md-padding-inline`), so a phone error lines up with the name field error instead of starting at the field edge. The rule is scoped to a TextField group that contains a PhoneField; ordinary TextField geometry is unchanged. A browser regression checks the inset against TextField.
 
 Consumer adoption remains through an immutable release and reviewed update PR.
